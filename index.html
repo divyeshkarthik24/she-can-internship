@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>She Can Foundation - Contact Form</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f0f4f8;
+            padding: 20px;
+        }
+        .card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin: 0 auto; 
+            width: 100%;
+            max-width: 400px; 
+            box-sizing: border-box;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+            color: #555;
+        }
+        input, textarea, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 5px; 
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .error-message {
+            color: red;
+            display: none; 
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+        button {
+            background-color: #6a1b9a;
+            color: white;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            margin-top: 15px;
+            padding: 12px;
+        }
+        button:hover {
+            background-color: #4a148c;
+        }
+        #success-message {
+            display: none; 
+            text-align: center;
+            color: green;
+            font-size: 1.2em;
+            font-weight: bold;
+            padding: 20px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2 id="header-title">She Can Foundation</h2>
+        
+        <form id="contact-form" novalidate>
+            <label for="name">Name:</label>
+            <input type="text" id="name" placeholder="Your full name">
+            <div id="name-error" class="error-message">Please use only letters and spaces.</div>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" placeholder="you@example.com">
+            <div id="email-error" class="error-message">Please enter a valid email format.</div>
+
+            <label for="message">Message:</label>
+            <textarea id="message" rows="4" placeholder="How can we help?"></textarea>
+
+            <button type="submit">Submit</button>
+        </form>
+
+        <div id="success-message">
+            Form Submitted Successfully!
+        </div>
+    </div>
+
+    <script>
+        const myForm = document.getElementById('contact-form');
+        const myHeaderTitle = document.getElementById('header-title');
+        const mySuccessMessage = document.getElementById('success-message');
+
+        myForm.addEventListener('submit', function(event) {
+            event.preventDefault(); 
+
+            const nameValue = document.getElementById('name').value;
+            const nameError = document.getElementById('name-error');
+            
+            const emailValue = document.getElementById('email').value;
+            const emailError = document.getElementById('email-error');
+
+            let isValid = true; 
+
+            const nameRule = /^[a-zA-Z\s]+$/; 
+            
+            if (!nameRule.test(nameValue)) {
+                nameError.style.display = 'block'; 
+                isValid = false;                   
+            } else {
+                nameError.style.display = 'none';  
+            }
+
+            const emailRule = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; 
+            
+            if (!emailRule.test(emailValue)) {
+                emailError.style.display = 'block'; 
+                isValid = false; 
+            } else {
+                emailError.style.display = 'none'; 
+            }
+
+            if (isValid === true) {
+                myForm.style.display = 'none';
+                myHeaderTitle.style.display = 'none';
+                mySuccessMessage.style.display = 'block';
+            }
+        });
+    </script>
+
+</body>
+</html>
